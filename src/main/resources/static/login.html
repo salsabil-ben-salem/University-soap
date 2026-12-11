@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — Portail universitaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-head">
+      <span class="crest" aria-hidden="true">U</span>
+      <h1>Portail universitaire</h1>
+    </div>
+
+    <form id="f-login" class="login-form">
+      <label>Adresse email<input name="email" type="email" autocomplete="username" required autofocus></label>
+      <label>Mot de passe<input name="motDePasse" type="password" autocomplete="current-password" required></label>
+      <p id="err" class="login-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Se connecter</button>
+      <button class="link-btn" type="button" id="to-forgot">Mot de passe oublié ?</button>
+      <button class="link-btn" type="button" id="to-signup">Créer un compte</button>
+    </form>
+
+    <form id="f-forgot" class="login-form" hidden>
+      <p class="hint">Saisissez l'adresse email de votre compte. L'administration recevra votre demande et vous communiquera un mot de passe temporaire.</p>
+      <label>Adresse email<input name="email" type="email" required></label>
+      <p id="forgot-ok" class="login-ok" role="status" hidden></p>
+      <p id="forgot-err" class="login-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <button class="link-btn" type="button" data-back>Retour à la connexion</button>
+    </form>
+
+    <form id="f-signup" class="login-form" hidden>
+      <p class="hint">La création d'un compte se fait uniquement par l'administration. Remplissez cette demande : un administrateur créera votre compte et vous communiquera votre mot de passe.</p>
+      <label>Je suis
+        <select name="role" id="s-role"><option value="ETUDIANT">Étudiant</option><option value="ENSEIGNANT">Enseignant</option></select>
+      </label>
+      <label>Nom<input name="nom" required></label>
+      <label>Prénom<input name="prenom" required></label>
+      <label id="s-classe">Classe<input name="classe" placeholder="LI2-A"></label>
+      <label>Adresse email<input name="email" type="email" required></label>
+      <p id="signup-ok" class="login-ok" role="status" hidden></p>
+      <p id="signup-err" class="login-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <button class="link-btn" type="button" data-back>Retour à la connexion</button>
+    </form>
+
+    <details class="demo">
+      <summary>Comptes de démonstration</summary>
+      <table>
+        <tr><td>Administrateur</td><td>admin@univ.tn</td><td>Admin@123</td></tr>
+        <tr><td>Enseignant</td><td>karray@univ.tn</td><td>Prof@123</td></tr>
+        <tr><td>Étudiant</td><td>amira.bensalah@univ.tn</td><td>Etudiant123</td></tr>
+      </table>
+    </details>
+  </main>
+  <script src="soap-client.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

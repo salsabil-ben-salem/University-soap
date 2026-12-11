@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:sc="http://univ.tn/scolarite">
+  <soapenv:Body>
+    <sc:login>
+      <email>admin@univ.tn</email>
+      <motDePasse>Admin@123</motDePasse>
+    </sc:login>
+  </soapenv:Body>
+</soapenv:Envelope>

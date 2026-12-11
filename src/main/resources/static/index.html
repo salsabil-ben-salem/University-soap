@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portail universitaire — Étudiants, matières et notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><span class="crest" aria-hidden="true">U</span>
+        <div><h1>Portail universitaire</h1></div></div>
+      <div class="userbar"><span id="user"></span><button id="logout" class="btn ghost sm">Déconnexion</button></div>
+    </div>
+    <div class="wrap">
+      <nav id="tabs" aria-label="Sections">
+        <button data-tab="etudiants">Étudiants</button>
+        <button data-tab="enseignants">Enseignants</button>
+        <button data-tab="matieres">Matières</button>
+        <button data-tab="notes">Notes</button>
+        <button data-tab="moyennes">Moyennes</button>
+        <button data-tab="demandes">Demandes</button>
+        <button data-tab="compte">Mon compte</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="etudiants" class="panel" hidden>
+      <h2>Comptes des étudiants</h2>
+      <form id="f-etu" class="grid">
+        <input type="hidden" name="id">
+        <label>Nom<input name="nom"></label>
+        <label>Prénom<input name="prenom"></label>
+        <label>Classe<input name="classe" placeholder="LI2-A"></label>
+        <label>Email<input name="email" type="text" placeholder="prenom.nom@univ.tn"></label>
+        <label>Mot de passe<input name="motDePasse" type="password" autocomplete="new-password" placeholder="6 caractères minimum"></label>
+        <div class="actions"><button class="btn" type="submit">Enregistrer l'étudiant</button>
+          <button class="btn ghost" type="reset" id="r-etu">Annuler</button></div>
+      </form>
+      <div class="scroll"><table id="t-etu"></table></div>
+    </section>
+
+    <section id="enseignants" class="panel" hidden>
+      <h2>Comptes des enseignants</h2>
+      <form id="f-ens" class="grid">
+        <input type="hidden" name="id">
+        <label>Nom complet<input name="nom" placeholder="M. Dupont"></label>
+        <label>Email<input name="email" type="text" placeholder="dupont@univ.tn"></label>
+        <label>Mot de passe<input name="motDePasse" type="password" autocomplete="new-password" placeholder="6 caractères minimum"></label>
+        <div class="actions"><button class="btn" type="submit">Enregistrer l'enseignant</button>
+          <button class="btn ghost" type="reset" id="r-ens">Annuler</button></div>
+      </form>
+      <div class="scroll"><table id="t-ens"></table></div>
+    </section>
+
+    <section id="matieres" class="panel" hidden>
+      <h2>Matières</h2>
+      <form id="f-mat" class="grid">
+        <input type="hidden" name="id">
+        <label>Intitulé<input name="intitule"></label>
+        <label>Coefficient<input name="coefficient" type="text" placeholder="2"></label>
+        <label>Enseignant (à choisir dans la liste)<select name="idEnseignant"></select></label>
+        <div class="actions"><button class="btn" type="submit">Enregistrer la matière</button>
+          <button class="btn ghost" type="reset" id="r-mat">Annuler</button></div>
+      </form>
+      <div class="scroll"><table id="t-mat"></table></div>
+    </section>
+
+    <section id="notes" class="panel" hidden>
+      <h2>Saisie des notes</h2>
+      <form id="f-not" class="grid">
+        <input type="hidden" name="id">
+        <label>Étudiant<select name="idEtudiant"></select></label>
+        <label>Matière<select name="idMatiere"></select></label>
+        <label>Note (0 à 20)<input name="valeur" type="text" placeholder="14"></label>
+        <label>Type<select name="type"><option>DS</option><option>examen</option><option>TP</option></select></label>
+        <div class="actions"><button class="btn" type="submit">Enregistrer la note</button>
+          <button class="btn ghost" type="button" id="r-not">Annuler</button></div>
+        <p class="hint wide" id="note-mode" hidden>Modification d'une note : seuls la note et le type peuvent être changés.</p>
+      </form>
+      <label class="inline">Notes de l'étudiant<select id="v-not"></select></label>
+      <div class="scroll"><table id="t-not"></table></div>
+    </section>
+
+    <section id="moyennes" class="panel" hidden>
+      <h2 id="h-moy">Moyenne, mention et statut</h2>
+      <label class="inline" id="l-moy">Étudiant<select id="v-moy"></select></label>
+      <div id="result" class="result"></div>
+      <details class="how">
+        <summary>Comment la moyenne est-elle calculée ?</summary>
+        <p><strong>1. Note de la matière.</strong> On calcule d'abord la moyenne de chaque type de note (DS, TP, examen). Le contrôle continu compte pour 30 % s'il n'y a qu'un type (DS ou TP), et pour 40 % s'il y a les deux (20 % chacun). L'examen compte pour le reste : 70 % ou 60 %. Sans contrôle continu, l'examen compte pour 100 %.</p>
+        <p><strong>2. Examen obligatoire.</strong> Une matière qui n'a pas encore de note d'examen est « en attente » : elle n'entre pas dans la moyenne, qui est alors marquée provisoire.</p>
+        <p><strong>3. Moyenne générale</strong> = Σ (note de la matière × coefficient) ÷ Σ (coefficients), arrondie à 2 décimales.</p>
+        <p><strong>4. Décision.</strong> Moyenne inférieure à 10 : ajourné. À partir de 10 : admis, avec la mention passable (≥ 10), assez bien (≥ 12), bien (≥ 14) ou très bien (≥ 16).</p>
+        <p>Exemple : Mathématiques (coef. 3) avec DS 12 et examen 15 → 0,3×12 + 0,7×15 = 14,1. Informatique (coef. 2) avec examen 12 → 12. Moyenne = (14,1×3 + 12×2) ÷ 5 = 13,26 → assez bien, admis.</p>
+      </details>
+    </section>
+
+    <section id="demandes" class="panel" hidden>
+      <h2>Demandes</h2>
+      <h3>Création de compte</h3>
+      <p class="hint">« Créer le compte » ouvre le formulaire déjà rempli : choisissez un mot de passe et enregistrez. La demande disparaît automatiquement.</p>
+      <div class="scroll"><table id="t-dc"></table></div>
+      <h3>Mot de passe oublié</h3>
+      <p class="hint">« Réinitialiser » génère un mot de passe temporaire, affiché une seule fois : communiquez-le à la personne, qui pourra le changer dans « Mon compte ».</p>
+      <div class="scroll"><table id="t-dem"></table></div>
+    </section>
+
+    <section id="compte" class="panel" hidden>
+      <h2>Mon compte</h2>
+      <form id="f-compte" class="grid">
+        <label>Nom<input name="nom" readonly></label>
+        <label id="l-prenom">Prénom<input name="prenom" readonly></label>
+        <label id="l-classe">Classe<input name="classe" readonly></label>
+        <label>Email<input name="email" type="text"></label>
+        <label>Nouveau mot de passe<input name="nouveauMotDePasse" type="password" autocomplete="new-password" placeholder="Laisser vide pour le conserver"></label>
+        <label>Mot de passe actuel (obligatoire)<input name="motDePasseActuel" type="password" autocomplete="current-password"></label>
+        <div class="actions"><button class="btn" type="submit">Enregistrer mes modifications</button></div>
+        <p class="hint wide">Le nom, le prénom et la classe ne peuvent être modifiés que par l'administration. Vous pouvez changer votre email et votre mot de passe.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="soap-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

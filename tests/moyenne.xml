@@ -1,0 +1,9 @@
+<!-- Remplacez COLLER_LE_JETON par le <token> renvoye par login.xml. -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:sc="http://univ.tn/scolarite">
+  <soapenv:Body>
+    <sc:getMoyenne>
+      <token>COLLER_LE_JETON</token>
+      <idEtudiant>1</idEtudiant>
+    </sc:getMoyenne>
+  </soapenv:Body>
+</soapenv:Envelope>

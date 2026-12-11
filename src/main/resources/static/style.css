@@ -1,0 +1,78 @@
+:root{--navy:#0b2a5b;--blue:#1b4f9c;--sky:#e8eff9;--gold:#f2b705;--ink:#17233a;--mute:#5b6b85;--line:#d3dcea;--ok:#1d7a46;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);border-bottom:5px solid var(--gold);margin-bottom:28px}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:18px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;padding-bottom:14px}
+.brand h1{margin:0;font:700 1.45rem "Libre Baskerville",Georgia,serif}
+.brand p{margin:0;color:#c5d3ec;font-size:.95rem}
+.crest{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--gold);color:var(--gold);font:700 1.5rem "Libre Baskerville",serif;border-radius:50% 50% 8px 8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#c5d3ec;font:600 1rem "Source Sans 3",system-ui,sans-serif;padding:12px 16px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-5px}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.07)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--line);padding:26px;margin:0 0 40px;box-shadow:0 2px 10px rgba(11,42,91,.06)}
+.panel[hidden]{display:none}
+h2{margin:0 0 18px;font:700 1.35rem "Libre Baskerville",Georgia,serif;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end;margin-bottom:22px;padding:18px;background:var(--sky);border-left:5px solid var(--blue)}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.92rem;color:var(--navy)}
+label.inline{max-width:320px;margin-bottom:16px}
+input,select{font:inherit;padding:9px 11px;border:1px solid #9fb2d1;border-radius:4px;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:4px;padding:10px 18px;font:700 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:#ffc928}
+.btn.ghost{background:none;border:1px solid var(--blue);color:var(--blue)}
+.btn.sm{padding:5px 11px;font-size:.88rem}
+.btn.del{background:none;border:1px solid var(--bad);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;background:var(--navy);color:#fff;padding:10px 12px;font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:#f6f9fe}
+td.r{white-space:nowrap;text-align:right}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.result{border:1px solid var(--line)}
+.score{display:flex;flex-wrap:wrap;gap:28px;align-items:center;padding:22px;background:var(--navy);color:#fff;border-bottom:5px solid var(--gold)}
+.score .num{font:700 3.4rem/1 "Libre Baskerville",Georgia,serif;color:var(--gold)}
+.score small{display:block;color:#c5d3ec;margin-top:4px}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:700;background:#fff}
+.badge.admis{color:var(--ok)}.badge.ajourne{color:var(--bad)}
+#toast{position:fixed;right:20px;bottom:20px;max-width:360px;padding:13px 18px;background:var(--navy);color:#fff;border-left:6px solid var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.25);transform:translateY(160%);transition:transform .25s}
+#toast.show{transform:none}#toast.err{border-left-color:#ff6b61}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:600px){.panel{padding:16px}nav button{padding:10px}}
+
+/* ----- Connexion, barre utilisateur ----- */
+[hidden]{display:none!important}
+.userbar{display:flex;align-items:center;gap:12px;color:#fff;padding-bottom:14px;font-weight:600}
+.userbar .btn.ghost{border-color:var(--gold);color:var(--gold)}
+.userbar .btn.ghost:hover{background:var(--gold);color:var(--navy)}
+.login-page{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy)}
+.login-card{width:100%;max-width:420px;background:#fff;border-top:6px solid var(--gold);padding:32px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.login-head{text-align:center;margin-bottom:22px}
+.login-head .crest{margin:0 auto 12px;color:var(--navy);border-color:var(--navy)}
+.login-head h1{margin:0;font:700 1.45rem "Libre Baskerville",Georgia,serif;color:var(--navy)}
+.login-head p{margin:6px 0 0;color:var(--mute)}
+.login-form{display:grid;gap:14px}
+.login-form .btn{padding:12px}
+.login-err{margin:0;padding:10px 12px;background:#fdecea;color:var(--bad);border-left:4px solid var(--bad);font-weight:600}
+.demo{margin-top:22px;font-size:.88rem;color:var(--mute)}
+.demo summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.demo table{min-width:0;margin-top:8px}
+.demo td{padding:5px 6px;border-bottom:1px solid var(--line)}
+
+/* ----- Ajouts : aides, notes, mot de passe oublié ----- */
+.hint{margin:0 0 14px;color:var(--mute);font-size:.92rem}
+.hint.wide{grid-column:1/-1;margin:0}
+input[readonly]{background:#eef2f8;color:var(--mute);cursor:not-allowed}
+.link-btn{background:none;border:0;color:var(--blue);font:600 .95rem "Source Sans 3",system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px;justify-self:center}
+.note-box{margin:22px 0 0;padding:12px 14px;background:var(--sky);border-left:5px solid var(--gold);font-size:.92rem;color:var(--navy)}
+.login-ok{margin:0;padding:10px 12px;background:#e8f5ee;color:var(--ok);border-left:4px solid var(--ok);font-weight:600}
+.how{margin-top:22px;border:1px solid var(--line);padding:12px 16px;background:#fbfcfe}
+.how summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.how p{margin:10px 0 0;font-size:.95rem}
+.panel h3{margin:26px 0 8px;font:700 1.1rem "Libre Baskerville",Georgia,serif;color:var(--blue)}
+.hint.prov{margin:0;padding:10px 16px;background:#fff8e1;border-left:4px solid var(--gold);color:#6b5200}
